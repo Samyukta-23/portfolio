@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter:wght@300..700&family=Plus+Jakarta+Sans:wght@300..800&family=Syne:wght@400..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream text-ink font-sans antialiased selection:bg-neoyellow selection:text-ink overflow-x-hidden;
+    background-image: radial-gradient(rgba(17, 17, 17, 0.15) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-syne font-extrabold;
+  }
+}
+
+/* Custom Neobrutalism Utilities */
+.neo-btn {
+  @apply px-6 py-3 border-3 border-ink rounded-xl bg-white font-jakarta font-bold text-ink shadow-neo transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-neo-lg active:translate-x-0.5 active:translate-y-0.5 active:shadow-neo-sm cursor-pointer select-none;
+}
+
+.neo-btn-primary {
+  @apply neo-btn bg-neopink text-white hover:bg-neopink/90;
+}
+
+.neo-btn-accent {
+  @apply neo-btn bg-neoyellow text-ink hover:bg-neoyellow/90;
+}
+
+.neo-btn-secondary {
+  @apply neo-btn bg-neoteal text-ink hover:bg-neoteal/90;
+}
+
+.neo-card {
+  @apply border-3 border-ink rounded-2xl bg-white p-6 shadow-neo transition-all duration-300;
+}
+
+.neo-card-interactive {
+  @apply neo-card hover:-translate-x-1 hover:-translate-y-1 hover:shadow-neo-lg;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F2EB;
+  border-left: 3px solid #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #111111;
+  border: 2px solid #F5F2EB;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF4D8F;
+}
+
+/* Highlighter effect */
+.highlight-yellow {
+  background: linear-gradient(120deg, rgba(255, 216, 77, 0.4) 0%, rgba(255, 216, 77, 0.7) 100%);
+  border-radius: 0.25em;
+  padding: 0 0.15em;
+}
+
+.highlight-pink {
+  background: linear-gradient(120deg, rgba(255, 77, 143, 0.2) 0%, rgba(255, 77, 143, 0.4) 100%);
+  border-radius: 0.25em;
+  padding: 0 0.15em;
+}
+
+.highlight-teal {
+  background: linear-gradient(120deg, rgba(77, 201, 201, 0.3) 0%, rgba(77, 201, 201, 0.5) 100%);
+  border-radius: 0.25em;
+  padding: 0 0.15em;
+}
+
+/* Drawing line animation for SVGs */
+.draw-svg {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw 2s ease-out forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Marker Tape Decor */
+.tape {
+  position: absolute;
+  background: rgba(255, 216, 77, 0.7);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transform: rotate(-3deg);
+  opacity: 0.85;
+}
+
+.tape::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -5px; right: -5px;
+  border-left: 3px dashed rgba(245, 242, 235, 0.6);
+  border-right: 3px dashed rgba(245, 242, 235, 0.6);
+}
